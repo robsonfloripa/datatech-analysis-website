@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataTech Solutions - Análise de Dados</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <h1 class="nav-logo">DataTech Solutions</h1>
+                <ul class="nav-menu">
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#vendas">Vendas</a></li>
+                    <li><a href="#funcionarios">Funcionários</a></li>
+                    <li><a href="#produtos">Produtos</a></li>
+                    <li><a href="#clientes">Clientes</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Seção Inicial -->
+        <section id="home" class="hero">
+            <div class="container">
+                <h1>Análise de Dados na DataTech Solutions</h1>
+                <p>Uma jornada interativa através das estruturas de dados em Python e análise empresarial</p>
+                <button class="cta-button" onclick="scrollToSection('vendas')">Começar Análise</button>
+            </div>
+        </section>
+
+        <!-- Seção de Vendas -->
+        <section id="vendas" class="section">
+            <div class="container">
+                <h2>📊 Análise de Vendas Mensais</h2>
+                <p>Explore os dados de vendas mensais da DataTech Solutions usando estruturas de dados em listas Python.</p>
+                
+                <div class="grid">
+                    <div class="card">
+                        <h3>Vendas por Mês</h3>
+                        <canvas id="vendasChart"></canvas>
+                    </div>
+                    <div class="card">
+                        <h3>Estatísticas de Vendas</h3>
+                        <div class="stats" id="vendasStats">
+                            <div class="stat-item">
+                                <span class="stat-label">Média Mensal:</span>
+                                <span class="stat-value" id="mediaVendas">R$ 0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Maior Venda:</span>
+                                <span class="stat-value" id="maiorVenda">R$ 0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Meses > R$ 170k:</span>
+                                <span class="stat-value" id="vendasAltas">0</span>
+                            </div>
+                        </div>
+                        <button class="btn-secondary" onclick="filtrarVendasAltas()">Filtrar Vendas Altas</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Funcionários -->
+        <section id="funcionarios" class="section bg-light">
+            <div class="container">
+                <h2>👥 Desempenho dos Funcionários</h2>
+                <p>Análise do desempenho usando matrizes NumPy para métricas de produtividade, qualidade e pontualidade.</p>
+                
+                <div class="grid">
+                    <div class="card">
+                        <h3>Matriz de Desempenho</h3>
+                        <canvas id="desempenhoChart"></canvas>
+                    </div>
+                    <div class="card">
+                        <h3>Funcionários em Destaque</h3>
+                        <div id="funcionariosDestaque" class="employee-list">
+                            <!-- Será preenchido via JavaScript -->
+                        </div>
+                        <button class="btn-secondary" onclick="analisarDesempenho()">Analisar Desempenho</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Produtos -->
+        <section id="produtos" class="section">
+            <div class="container">
+                <h2>📦 Análise de Produtos</h2>
+                <p>Utilizando vetores NumPy para correlacionar vendas e avaliações dos produtos.</p>
+                
+                <div class="grid">
+                    <div class="card">
+                        <h3>Vendas vs Avaliações</h3>
+                        <canvas id="produtosChart"></canvas>
+                    </div>
+                    <div class="card">
+                        <h3>Produtos em Destaque</h3>
+                        <div id="produtosDestaque" class="product-list">
+                            <!-- Será preenchido via JavaScript -->
+                        </div>
+                        <div class="correlation">
+                            <span>Correlação: </span>
+                            <span id="correlacao" class="correlation-value">0.00</span>
+                        </div>
+                        <button class="btn-secondary" onclick="analisarProdutos()">Analisar Correlação</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Clientes -->
+        <section id="clientes" class="section bg-light">
+            <div class="container">
+                <h2>👤 Base de Clientes</h2>
+                <p>Análise avançada usando DataFrames Pandas com múltiplas técnicas de filtragem.</p>
+                
+                <div class="grid">
+                    <div class="card">
+                        <h3>Distribuição por Cidade</h3>
+                        <canvas id="clientesChart"></canvas>
+                    </div>
+                    <div class="card">
+                        <h3>Filtros Interativos</h3>
+                        <div class="filters">
+                            <select id="cidadeFilter" onchange="filtrarClientes()">
+                                <option value="">Todas as Cidades</option>
+                                <option value="São Paulo">São Paulo</option>
+                                <option value="Rio de Janeiro">Rio de Janeiro</option>
+                                <option value="Curitiba">Curitiba</option>
+                                <option value="Belo Horizonte">Belo Horizonte</option>
+                            </select>
+                            <select id="categoriaFilter" onchange="filtrarClientes()">
+                                <option value="">Todas as Categorias</option>
+                                <option value="Premium">Premium</option>
+                                <option value="Basic">Basic</option>
+                            </select>
+                        </div>
+                        <div id="clientesFiltrados" class="client-list">
+                            <!-- Será preenchido via JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card full-width">
+                    <h3>Tabela de Clientes</h3>
+                    <div class="table-container">
+                        <table id="clientesTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nome</th>
+                                    <th>Idade</th>
+                                    <th>Cidade</th>
+                                    <th>Compras 2023</th>
+                                    <th>Categoria</th>
+                                </tr>
+                            </thead>
+                            <tbody id="clientesTableBody">
+                                <!-- Será preenchido via JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Conclusão -->
+        <section id="conclusao" class="section">
+            <div class="container">
+                <h2>🎯 Conclusão</h2>
+                <div class="conclusion-grid">
+                    <div class="conclusion-item">
+                        <h3>📋 Listas</h3>
+                        <p>Flexibilidade para dados de vendas mensais com diferentes tipos de dados</p>
+                    </div>
+                    <div class="conclusion-item">
+                        <h3>🔢 Matrizes</h3>
+                        <p>Operações matemáticas eficientes para análise de desempenho</p>
+                    </div>
+                    <div class="conclusion-item">
+                        <h3>➡️ Vetores</h3>
+                        <p>Operações vetoriais e filtragem condicional para produtos</p>
+                    </div>
+                    <div class="conclusion-item">
+                        <h3>📊 DataFrames</h3>
+                        <p>Múltiplas formas de filtrar e agregar dados de clientes</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 DataTech Solutions - Análise de Dados com Python</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
