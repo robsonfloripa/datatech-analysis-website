@@ -18,6 +18,7 @@
                     <li><a href="#funcionarios">Funcionários</a></li>
                     <li><a href="#produtos">Produtos</a></li>
                     <li><a href="#clientes">Clientes</a></li>
+                    <li><a href="#comparacao">📚 Guia</a></li>
                 </ul>
             </div>
         </nav>
@@ -38,6 +39,33 @@
             <div class="container">
                 <h2>📊 Análise de Vendas Mensais</h2>
                 <p>Explore os dados de vendas mensais da DataTech Solutions usando estruturas de dados em listas Python.</p>
+                
+                <div class="explanation-box">
+                    <h3>🎓 Como Funciona a Análise com Listas</h3>
+                    <div class="steps">
+                        <div class="step">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <h4>Criação da Lista</h4>
+                                <p>Armazenamos dados de vendas em uma lista de listas: <code>[["Janeiro", 150.5], ["Fevereiro", 162.3]]</code></p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <h4>Filtragem com List Comprehension</h4>
+                                <p>Uso: <code>vendas_altas = [mes for mes in vendas if mes[1] > 170]</code></p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <h4>Cálculo de Estatísticas</h4>
+                                <p>Média: <code>sum(mes[1] for mes in vendas) / len(vendas)</code></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 
                 <div class="grid">
                     <div class="card">
@@ -72,6 +100,40 @@
                 <h2>👥 Desempenho dos Funcionários</h2>
                 <p>Análise do desempenho usando matrizes NumPy para métricas de produtividade, qualidade e pontualidade.</p>
                 
+                <div class="explanation-box">
+                    <h3>🎓 Como Funciona a Análise com Matrizes NumPy</h3>
+                    <div class="steps">
+                        <div class="step">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <h4>Criação da Matriz</h4>
+                                <p>Cada linha = funcionário, cada coluna = métrica: <code>np.array([[95,88,92], [87,95,88]])</code></p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <h4>Cálculo de Médias por Funcionário</h4>
+                                <p>Uso: <code>medias = np.mean(desempenho, axis=1)</code> (axis=1 = por linha)</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <h4>Filtragem com Condições</h4>
+                                <p>Destaque: <code>np.where(medias > 90)[0]</code> encontra índices dos melhores</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <span class="step-number">4</span>
+                            <div class="step-content">
+                                <h4>Identificar Melhor Métrica</h4>
+                                <p><code>np.argmax(desempenho, axis=1)</code> retorna índice da maior métrica por funcionário</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
                 <div class="grid">
                     <div class="card">
                         <h3>Matriz de Desempenho</h3>
@@ -93,6 +155,40 @@
             <div class="container">
                 <h2>📦 Análise de Produtos</h2>
                 <p>Utilizando vetores NumPy para correlacionar vendas e avaliações dos produtos.</p>
+                
+                <div class="explanation-box">
+                    <h3>🎓 Como Funciona a Análise com Vetores NumPy</h3>
+                    <div class="steps">
+                        <div class="step">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <h4>Criação dos Vetores</h4>
+                                <p>Três vetores paralelos: <code>produtos = np.array(['A','B','C'])</code>, <code>vendas = np.array([1200,850,1500])</code></p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <h4>Filtragem com Múltiplas Condições</h4>
+                                <p><code>produtos[(vendas > media) & (avaliacoes >= 4.5)]</code> - operador & para AND</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <h4>Cálculo de Correlação</h4>
+                                <p><code>np.corrcoef(vendas, avaliacoes)[0,1]</code> - mede relação linear entre variáveis</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <span class="step-number">4</span>
+                            <div class="step-content">
+                                <h4>Interpretação da Correlação</h4>
+                                <p>-1 a 1: negativa forte, sem correlação, positiva forte</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 
                 <div class="grid">
                     <div class="card">
@@ -119,6 +215,47 @@
             <div class="container">
                 <h2>👤 Base de Clientes</h2>
                 <p>Análise avançada usando DataFrames Pandas com múltiplas técnicas de filtragem.</p>
+                
+                <div class="explanation-box">
+                    <h3>🎓 Como Funciona a Análise com DataFrames Pandas</h3>
+                    <div class="steps">
+                        <div class="step">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <h4>Criação do DataFrame</h4>
+                                <p><code>df = pd.DataFrame(dados_dict)</code> - estrutura tabular com linhas e colunas nomeadas</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <h4>Filtragem Condicional</h4>
+                                <p><code>df[(df['Cidade'] == 'São Paulo') & (df['Compras'] > 5000)]</code></p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <h4>Filtragem com .loc</h4>
+                                <p><code>df.loc[df['Cidade'] == 'Rio de Janeiro']</code> - seleção baseada em rótulos</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <span class="step-number">4</span>
+                            <div class="step-content">
+                                <h4>Filtragem com .query</h4>
+                                <p><code>df.query('30 <= Idade <= 40')</code> - sintaxe mais legível para condições</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <span class="step-number">5</span>
+                            <div class="step-content">
+                                <h4>Agrupamento e Agregação</h4>
+                                <p><code>df.groupby('Cidade')['Compras'].mean()</code> - agrupa e calcula estatísticas</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 
                 <div class="grid">
                     <div class="card">
@@ -165,6 +302,164 @@
                                 <!-- Será preenchido via JavaScript -->
                             </tbody>
                         </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Educativa: Comparação -->
+        <section id="comparacao" class="section">
+            <div class="container">
+                <h2>📚 Guia Didático: Quando Usar Cada Estrutura</h2>
+                <p>Entenda as vantagens e casos de uso ideais para cada estrutura de dados em Python.</p>
+                
+                <div class="comparison-grid">
+                    <div class="comparison-card">
+                        <div class="card-header">
+                            <h3>📋 LISTAS</h3>
+                            <span class="difficulty easy">Fácil</span>
+                        </div>
+                        <div class="pros-cons">
+                            <div class="pros">
+                                <h4>✅ Vantagens</h4>
+                                <ul>
+                                    <li>Flexível - aceita qualquer tipo de dado</li>
+                                    <li>Fácil de entender e usar</li>
+                                    <li>Métodos built-in do Python</li>
+                                    <li>Ideal para dados heterogêneos</li>
+                                </ul>
+                            </div>
+                            <div class="cons">
+                                <h4>❌ Limitações</h4>
+                                <ul>
+                                    <li>Menos eficiente para cálculos matemáticos</li>
+                                    <li>Sem operações vetoriais</li>
+                                    <li>Mais lenta para grandes volumes</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="use-case">
+                            <strong>💡 Quando usar:</strong> Dados simples, protótipos rápidos, estruturas mistas
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-card">
+                        <div class="card-header">
+                            <h3>🔢 MATRIZES NUMPY</h3>
+                            <span class="difficulty medium">Intermediário</span>
+                        </div>
+                        <div class="pros-cons">
+                            <div class="pros">
+                                <h4>✅ Vantagens</h4>
+                                <ul>
+                                    <li>Operações matemáticas otimizadas</li>
+                                    <li>Broadcasting automático</li>
+                                    <li>Economia de memória</li>
+                                    <li>Integração com bibliotecas científicas</li>
+                                </ul>
+                            </div>
+                            <div class="cons">
+                                <h4>❌ Limitações</h4>
+                                <ul>
+                                    <li>Tipos de dados homogêneos apenas</li>
+                                    <li>Tamanho fixo após criação</li>
+                                    <li>Curva de aprendizado maior</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="use-case">
+                            <strong>💡 Quando usar:</strong> Cálculos matemáticos, machine learning, dados numéricos
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-card">
+                        <div class="card-header">
+                            <h3>➡️ VETORES NUMPY</h3>
+                            <span class="difficulty medium">Intermediário</span>
+                        </div>
+                        <div class="pros-cons">
+                            <div class="pros">
+                                <h4>✅ Vantagens</h4>
+                                <ul>
+                                    <li>Operações elemento a elemento</li>
+                                    <li>Filtragem booleana eficiente</li>
+                                    <li>Funções estatísticas built-in</li>
+                                    <li>Perfeito para séries temporais</li>
+                                </ul>
+                            </div>
+                            <div class="cons">
+                                <h4>❌ Limitações</h4>
+                                <ul>
+                                    <li>Apenas uma dimensão</li>
+                                    <li>Tipos homogêneos</li>
+                                    <li>Menos flexível que listas</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="use-case">
+                            <strong>💡 Quando usar:</strong> Análise de correlação, filtragem de dados, estatísticas
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-card">
+                        <div class="card-header">
+                            <h3>📊 DATAFRAMES</h3>
+                            <span class="difficulty advanced">Avançado</span>
+                        </div>
+                        <div class="pros-cons">
+                            <div class="pros">
+                                <h4>✅ Vantagens</h4>
+                                <ul>
+                                    <li>Estrutura tabular intuitiva</li>
+                                    <li>Múltiplas formas de filtragem</li>
+                                    <li>Agrupamento e agregação poderosos</li>
+                                    <li>Integração com bancos de dados</li>
+                                </ul>
+                            </div>
+                            <div class="cons">
+                                <h4>❌ Limitações</h4>
+                                <ul>
+                                    <li>Maior uso de memória</li>
+                                    <li>Curva de aprendizado íngreme</li>
+                                    <li>Pode ser "overkill" para dados simples</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="use-case">
+                            <strong>💡 Quando usar:</strong> Análise de dados complexa, relatórios, ETL
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="decision-tree">
+                    <h3>🤔 Árvore de Decisão: Qual Estrutura Escolher?</h3>
+                    <div class="tree-container">
+                        <div class="tree-node root">
+                            <div class="node-content">Preciso analisar dados?</div>
+                            <div class="branches">
+                                <div class="branch">
+                                    <div class="branch-label">Dados simples</div>
+                                    <div class="tree-node">
+                                        <div class="node-content recommended">Use LISTAS 📋</div>
+                                        <div class="node-detail">Protótipos, dados mistos, simplicidade</div>
+                                    </div>
+                                </div>
+                                <div class="branch">
+                                    <div class="branch-label">Cálculos matemáticos</div>
+                                    <div class="tree-node">
+                                        <div class="node-content recommended">Use NUMPY 🔢</div>
+                                        <div class="node-detail">Matrizes para 2D+, Vetores para 1D</div>
+                                    </div>
+                                </div>
+                                <div class="branch">
+                                    <div class="branch-label">Análise complexa</div>
+                                    <div class="tree-node">
+                                        <div class="node-content recommended">Use PANDAS 📊</div>
+                                        <div class="node-detail">DataFrames para dados tabulares</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
